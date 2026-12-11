@@ -39,7 +39,7 @@ export default function CurrentResearch() {
               {researchHeader.name}
             </h1>
             <div className="font-sans text-neutral-600 mb-4 text-sm leading-relaxed">
-              <strong>Computer Science and Mathematics.</strong> Dartmouth College ’26
+              <strong>Computer Science, minor in Chinese.</strong> Dartmouth College ’26
               <br />
               King Scholar &amp; Stamps Scholar
               <br />

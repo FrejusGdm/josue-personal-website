@@ -48,7 +48,7 @@ export const translations = {
           previewText: "An Ivy League research university in Hanover, New Hampshire.",
           logo: "dartmouth.png",
         },
-        ", where I studied computer science and mathematics and graduated in 2026. I speak four languages—English, French, Chinese, and Adja. At Dartmouth, I was a ",
+        ", where I majored in computer science, minored in Chinese, and graduated in 2026. I speak four languages—English, French, Chinese, and Adja. At Dartmouth, I was a ",
         {
           link: "King Scholar",
           href: "https://students.dartmouth.edu/fgo/programs/king-scholars",
@@ -180,7 +180,7 @@ export const translations = {
           previewText: "Une université de recherche de l'Ivy League à Hanover, New Hampshire.",
           logo: "dartmouth.png",
         },
-        ", où j'ai étudié l'informatique et les mathématiques, et où j'ai obtenu mon diplôme en 2026. Je parle quatre langues — l'anglais, le français, le chinois et l'adja. À Dartmouth, j'étais ",
+        ", où j'ai étudié l'informatique avec une mineure en chinois, et où j'ai obtenu mon diplôme en 2026. Je parle quatre langues — l'anglais, le français, le chinois et l'adja. À Dartmouth, j'étais ",
         {
           link: "King Scholar",
           href: "https://students.dartmouth.edu/fgo/programs/king-scholars",
@@ -312,7 +312,7 @@ export const translations = {
           previewText: "位于新罕布什尔州汉诺威的常春藤研究型大学。",
           logo: "dartmouth.png",
         },
-        "，学习计算机科学与数学，并于 2026 年毕业。我会说四种语言——英语、法语、中文和阿贾语。在达特茅斯，我曾是",
+        "，主修计算机科学，辅修中文，并于 2026 年毕业。我会说四种语言——英语、法语、中文和阿贾语。在达特茅斯，我曾是",
         {
           link: "King Scholar",
           href: "https://students.dartmouth.edu/fgo/programs/king-scholars",

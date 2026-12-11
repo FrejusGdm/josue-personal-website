@@ -20,9 +20,9 @@ export const researchHeader: {
   affiliations: [
     {
       label: {
-        en: "Computer Science and Mathematics",
-        fr: "Informatique et mathématiques",
-        zh: "计算机科学与数学",
+        en: "Computer Science, minor in Chinese",
+        fr: "Informatique, mineure en chinois",
+        zh: "计算机科学，辅修中文",
       },
       detail: {
         en: "Dartmouth College ’26",
