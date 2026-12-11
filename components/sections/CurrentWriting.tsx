@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/language/LocaleLink";
 import { ArrowUpRight } from "lucide-react";
 import type { EssayMeta } from "@/lib/mdx";
 import { essayHref } from "@/lib/essay-link";

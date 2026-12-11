@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowDown, Construction } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/language/LocaleLink";
 import InstitutionBadge from "@/components/ui/InstitutionBadge";
 
 export default function ModernHero() {

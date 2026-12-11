@@ -10,9 +10,9 @@ import {
   talks,
   training,
 } from "@/content/research";
-import { projects } from "@/app/projects/data";
+import { projects } from "@/content/projects";
 import { honors, involvement } from "@/content/honors";
-import { GALLERY_ITEMS } from "@/app/gallery/data";
+import { GALLERY_ITEMS } from "@/content/gallery";
 import { getAllEssays } from "@/lib/essays";
 import type { EssayMeta } from "@/lib/mdx";
 import {

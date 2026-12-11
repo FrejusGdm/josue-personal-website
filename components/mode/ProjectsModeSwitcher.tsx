@@ -1,18 +1,12 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import ProjectsEditorial from "@/components/projects/ProjectsEditorial";
 import ProjectsCurrent from "@/components/projects/ProjectsCurrent";
 import { useMode } from "./useMode";
-import { EditorialLoader, useMinDisplayTime } from "./EditorialLoader";
-
-const ProjectsEditorial = dynamic(
-  () => import("@/components/projects/ProjectsEditorial"),
-  { ssr: false, loading: () => <EditorialLoader /> }
-);
+import { EditorialReveal } from "./EditorialLoader";
 
 export function ProjectsModeSwitcher() {
   const { mode } = useMode();
-  const ready = useMinDisplayTime(mode === "editorial");
-  if (mode === "editorial") return ready ? <ProjectsEditorial /> : <EditorialLoader />;
+  if (mode === "editorial") return <EditorialReveal><ProjectsEditorial /></EditorialReveal>;
   return <ProjectsCurrent />;
 }

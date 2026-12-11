@@ -1,4 +1,12 @@
 import type { Metadata } from "next";
+import { translations, type Lang } from "@/lib/i18n/translations";
+import {
+  HTML_LANG,
+  LANGS,
+  OG_LOCALE,
+  isTranslatedPath,
+  localizePath,
+} from "@/lib/i18n/locale";
 
 // Canonical origin. Every absolute link (sitemap, canonicals, llms.txt)
 // is built from this. Set NEXT_PUBLIC_SITE_URL in production; the
@@ -207,24 +215,79 @@ export function markdownPathFor(pagePath: string): string {
   return pagePath === "/" ? "/index.md" : `${pagePath}.md`;
 }
 
-/** Full per-page head for a route-table path. */
-export function pageMetadata(path: string): Metadata {
+/**
+ * Title and description for a page in one language. English comes from
+ * the route table. French and Chinese reuse strings that already exist in
+ * the translations (navigation labels and the hero tagline), so no page
+ * head carries copy that the site itself does not show.
+ */
+export function localizedRouteText(
+  path: string,
+  lang: Lang
+): { title: string; description: string } {
   const route = routeFor(path);
   const title = route?.title ?? siteName;
   const description = route?.description ?? siteDescription;
+  if (lang === "en" || !isTranslatedPath(path)) return { title, description };
+
+  const t = translations[lang];
+  const heads: Record<string, string> = {
+    "/": lang === "fr" ? "Chercheur et bâtisseur" : "研究者与创造者",
+    "/research": t.nav.research,
+    "/projects": t.nav.projects,
+    "/writing": t.nav.writing,
+    "/gallery": t.nav.gallery,
+    "/honors": t.honorsUi.pageTitle,
+  };
+  const head = heads[path];
+  return {
+    title: path === "/" ? `Josué Godeme — ${head}` : `${head} — Josué Godeme`,
+    description: path === "/" ? t.hero.tagline : description,
+  };
+}
+
+/**
+ * hreflang alternates for a page: one URL per language plus x-default
+ * (the English URL). Only translated pages get them; the others are
+ * English-only and point their canonical at the English URL.
+ */
+export function languageAlternates(
+  path: string
+): Record<string, string> | undefined {
+  if (!isTranslatedPath(path)) return undefined;
+  const languages: Record<string, string> = {};
+  for (const lang of LANGS) languages[HTML_LANG[lang]] = localizePath(path, lang);
+  languages["x-default"] = path;
+  return languages;
+}
+
+/** Canonical URL path of a page in one language. */
+export function canonicalPath(path: string, lang: Lang): string {
+  return isTranslatedPath(path) ? localizePath(path, lang) : path;
+}
+
+/** Full per-page head for a route-table path, in one language. */
+export function pageMetadata(path: string, lang: Lang = "en"): Metadata {
+  const route = routeFor(path);
+  const { title, description } = localizedRouteText(path, lang);
+  const canonical = canonicalPath(path, lang);
   return {
     title: { absolute: title },
     description,
     alternates: {
-      canonical: path,
+      canonical,
+      languages: languageAlternates(path),
       types: { "text/markdown": markdownPathFor(path) },
     },
     openGraph: {
       title,
       description,
-      url: path,
+      url: canonical,
       siteName,
-      locale: "en_US",
+      locale: OG_LOCALE[lang],
+      alternateLocale: isTranslatedPath(path)
+        ? LANGS.filter((l) => l !== lang).map((l) => OG_LOCALE[l])
+        : undefined,
       type: "website",
       images: [
         {
@@ -288,15 +351,15 @@ export function personJsonLd(): Record<string, unknown> {
   };
 }
 
-export function websiteJsonLd(): Record<string, unknown> {
+export function websiteJsonLd(lang: Lang = "en"): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteName,
-    url: siteUrl,
-    description: siteDescription,
+    url: lang === "en" ? siteUrl : absoluteUrl(localizePath("/", lang)),
+    description: localizedRouteText("/", lang).description,
     author: { "@type": "Person", name: "Josué Godeme" },
-    inLanguage: "en",
+    inLanguage: HTML_LANG[lang],
   };
 }
 

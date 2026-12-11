@@ -1,7 +1,15 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { translations, Lang } from "@/lib/i18n/translations";
+import {
+  LANG_COOKIE,
+  isLang,
+  localizePath,
+  stripLangPrefix,
+} from "@/lib/i18n/locale";
+import { skipNextEditorialLoader } from "@/components/mode/EditorialLoader";
 
 type ContextValue = {
   lang: Lang;
@@ -11,40 +19,63 @@ type ContextValue = {
 
 const LangContext = createContext<ContextValue | null>(null);
 
-const VALID_LANGS: Lang[] = ["en", "fr", "zh"];
+const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
 
-// Shareable language links: ?lang=zh opens the site in Chinese. The URL
-// parameter wins over the stored preference so a shared link always works.
-function langFromUrl(): Lang | null {
-  if (typeof window === "undefined") return null;
-  const param = new URLSearchParams(window.location.search).get("lang");
-  return param && (VALID_LANGS as string[]).includes(param) ? (param as Lang) : null;
+function writeLangCookie(l: Lang) {
+  document.cookie = `${LANG_COOKIE}=${l}; path=/; max-age=${ONE_YEAR_SECONDS}; samesite=lax`;
 }
 
-function reflectLangInUrl(l: Lang) {
-  const url = new URL(window.location.href);
-  url.searchParams.set("lang", l);
-  window.history.replaceState(null, "", url);
+function hasLangCookie(): boolean {
+  return document.cookie
+    .split(";")
+    .some((part) => part.trim().startsWith(`${LANG_COOKIE}=`));
 }
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+// The language comes from the URL and is decided on the server: the [lang]
+// route segment, which proxy.ts fills in (bare paths are English, /fr and
+// /zh carry a prefix). The HTML therefore arrives in the right language,
+// and nothing switches after the page loads.
+export function LanguageProvider({
+  lang,
+  children,
+}: {
+  lang: Lang;
+  children: ReactNode;
+}) {
+  const router = useRouter();
 
+  // One-time move for visitors who chose a language before the cookie
+  // existed: the old site kept the choice in localStorage only.
   useEffect(() => {
-    const stored = localStorage.getItem("lang") as Lang | null;
-    const next =
-      langFromUrl() ?? (stored && (VALID_LANGS as string[]).includes(stored) ? (stored as Lang) : "en");
-    setLangState(next);
-    document.documentElement.lang = next;
-    // Keep the URL shareable even when the language came from storage.
-    if (!langFromUrl()) reflectLangInUrl(next);
-  }, []);
+    if (hasLangCookie()) return;
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem("lang");
+    } catch {
+      return;
+    }
+    if (!isLang(stored)) return;
+    writeLangCookie(stored);
+    const { pathname, search, hash } = window.location;
+    const onBarePath = stripLangPrefix(pathname) === pathname;
+    if (stored !== lang && onBarePath) {
+      router.replace(localizePath(pathname, stored) + search + hash);
+    }
+  }, [lang, router]);
 
   const setLang = (l: Lang) => {
-    setLangState(l);
-    localStorage.setItem("lang", l);
-    document.documentElement.lang = l;
-    reflectLangInUrl(l);
+    if (l === lang) return;
+    writeLangCookie(l);
+    try {
+      localStorage.setItem("lang", l);
+    } catch {
+      // storage unavailable
+    }
+    const { pathname, search, hash } = window.location;
+    // Same page, other language: keep the scroll position and skip the
+    // typed-name loader, as the old in-place switch did.
+    skipNextEditorialLoader();
+    router.push(localizePath(stripLangPrefix(pathname), l) + search + hash, { scroll: false });
   };
 
   const t = translations[lang];

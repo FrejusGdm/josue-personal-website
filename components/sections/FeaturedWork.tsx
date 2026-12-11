@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/language/LocaleLink";
 import Image from "next/image";
 
 interface ProjectProps {

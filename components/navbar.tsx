@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/language/LocaleLink";
 import { motion, useScroll, AnimatePresence } from "framer-motion";
 import { Menu, X, Check } from "lucide-react";
 import LanguageSwitcher from "@/components/language/LanguageSwitcher";

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { projects } from "@/app/projects/data";
+import { projects } from "@/content/projects";
 import { ProjectLink } from "@/components/projects/ProjectLink";
 import { useLanguage } from "@/components/language/LanguageProvider";
 

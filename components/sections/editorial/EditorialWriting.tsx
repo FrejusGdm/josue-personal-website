@@ -1,7 +1,7 @@
 "use client";
 
 import type { EssayMeta } from "@/lib/mdx";
-import Link from "next/link";
+import Link from "@/components/language/LocaleLink";
 import { essayHref } from "@/lib/essay-link";
 import { useLanguage } from "@/components/language/LanguageProvider";
 

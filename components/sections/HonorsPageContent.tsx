@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/language/LocaleLink";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { honors, involvement } from "@/content/honors";
