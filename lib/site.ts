@@ -25,7 +25,7 @@ if (
 
 export const siteName = "Josué Godeme";
 export const siteDescription =
-  "Dartmouth student building multilingual AI, voice technology, and edge AI for education.";
+  "Researcher and builder working on multilingual AI, voice AI, and edge AI for education. Dartmouth ’26, Schwarzman Scholar at Tsinghua, and Rhodes Scholar-Elect.";
 
 export interface SiteRoute {
   path: string;
@@ -254,8 +254,24 @@ export function personJsonLd(): Record<string, unknown> {
     "@type": "Person",
     name: "Josué Godeme",
     url: siteUrl,
-    jobTitle: "Computer Science Student and Builder",
-    alumniOf: { "@type": "CollegeOrUniversity", name: "Dartmouth College" },
+    jobTitle: "Researcher and Builder",
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Dartmouth College",
+      url: "https://home.dartmouth.edu",
+    },
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: "Tsinghua University",
+      url: "https://www.tsinghua.edu.cn/en/",
+    },
+    homeLocation: { "@type": "Place", name: "Beijing, China" },
+    award: [
+      "Rhodes Scholar-Elect, West Africa (Benin), 2027",
+      "Schwarzman Scholar, Tsinghua University, 2026–27",
+      "Stamps Scholar, Dartmouth College",
+      "King Scholar, Dartmouth College",
+    ],
     knowsAbout: [
       "Multilingual NLP",
       "Voice AI",
@@ -265,6 +281,9 @@ export function personJsonLd(): Record<string, unknown> {
     sameAs: [
       "https://www.linkedin.com/in/josue-godeme-58abb2196/",
       "https://scholar.google.com/citations?user=Se77iHUAAAAJ&hl=en&oi=ao",
+      "https://github.com/FrejusGdm",
+      "https://x.com/josue_gdm",
+      "https://www.rhodeshouse.ox.ac.uk/scholar-network/rhodes-scholar-bios/rhodes-scholars-class-of-2027/josue-godeme/",
     ],
   };
 }

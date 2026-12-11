@@ -19,11 +19,15 @@ export const researchHeader: {
   name: "Josué Godeme",
   affiliations: [
     {
-      label: { en: "Computer Science", fr: "Informatique", zh: "计算机科学" },
+      label: {
+        en: "Computer Science and Mathematics",
+        fr: "Informatique et mathématiques",
+        zh: "计算机科学与数学",
+      },
       detail: {
-        en: "Dartmouth College",
-        fr: "Dartmouth College",
-        zh: "达特茅斯学院",
+        en: "Dartmouth College ’26",
+        fr: "Dartmouth College ’26",
+        zh: "达特茅斯学院 2026 届",
       },
     },
     {
@@ -36,14 +40,26 @@ export const researchHeader: {
     },
     {
       label: {
-        en: "Incoming Schwarzman Scholar",
-        fr: "Futur Schwarzman Scholar",
-        zh: "即将入选的苏世民学者",
+        en: "Schwarzman Scholar",
+        fr: "Schwarzman Scholar",
+        zh: "苏世民学者",
       },
       detail: {
-        en: "Tsinghua University (2027)",
-        fr: "Université Tsinghua (2027)",
-        zh: "清华大学（2027）",
+        en: "Tsinghua University (2026–27)",
+        fr: "Université Tsinghua (2026–2027)",
+        zh: "清华大学（2026–27）",
+      },
+    },
+    {
+      label: {
+        en: "Rhodes Scholar-Elect",
+        fr: "Rhodes Scholar-Elect",
+        zh: "罗德学者当选人",
+      },
+      detail: {
+        en: "West Africa (Benin), 2027",
+        fr: "Afrique de l'Ouest (Bénin), 2027",
+        zh: "西非区（贝宁），2027",
       },
     },
   ],
