@@ -3,7 +3,7 @@ export type { HonorItem, InvolvementItem, InvolvementBadge } from "./honors";
 
 export const hero = {
   name: "Josué Godeme",
-  dateline: "Beijing · 2026–27",
+  dateline: "Beijing, 2026–27",
   tagline:
     "A Dartmouth graduate, now in Beijing, who loves to solve hard problems, explore the world, and capture moments through a lens.",
   roles: ["Builder", "Researcher", "Dartmouth ’26", "Beijing"],

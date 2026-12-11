@@ -19,7 +19,7 @@ export default function BioInterests({ variant = "current", embedded = false }: 
     : "text-xs font-mono px-3 py-1.5 rounded-full border border-neutral-200 bg-white text-neutral-600 hover:border-neutral-400 hover:text-neutral-900 transition-colors";
 
   const headingClass = isEditorial
-    ? "text-xs uppercase tracking-[0.2em] text-[#5a3a1a] shrink-0"
+    ? "text-sm text-[#1a1612]/55 shrink-0 mr-1"
     : "text-sm font-sans text-neutral-400 shrink-0";
 
   // Labels come from the active language; hrefs stay with the interest list.

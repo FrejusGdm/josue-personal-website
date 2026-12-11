@@ -4,73 +4,57 @@ import type { EssayMeta } from "@/lib/mdx";
 import Link from "@/components/language/LocaleLink";
 import { essayHref } from "@/lib/essay-link";
 import { useLanguage } from "@/components/language/LanguageProvider";
+import EditorialSection, { BODY, UI } from "./EditorialSection";
 
 interface Props { essays: EssayMeta[]; }
 
+const LOCALES = { en: "en-US", fr: "fr-FR", zh: "zh-CN" } as const;
+
 export default function EditorialWriting({ essays }: Props) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   if (essays.length === 0) return null;
+  const fmt = new Intl.DateTimeFormat(LOCALES[lang], { month: "short", year: "numeric" });
   return (
-    <section className="w-full bg-white text-[#1a1612] px-6 md:px-12 py-24 md:py-32 border-t border-[#1a1612]/15">
-      <div className="max-w-[680px] mx-auto">
-        <p
-          className="text-xs uppercase tracking-[0.2em] text-[#5a3a1a] mb-8"
-          style={{ fontFamily: "var(--font-inter), sans-serif" }}
-        >
-          {t.sections.recentWriting}
-        </p>
-        <ul
-          className="divide-y divide-[#1a1612]/10"
-          style={{ fontFamily: "var(--font-source-serif), Georgia, serif" }}
-        >
-          {essays.slice(0, 5).map((e) => {
-            const { href, external } = essayHref(e);
-            const inner = (
-              <div className="grid grid-cols-[auto_1fr_auto] gap-6 items-baseline group">
-                <span
-                  className="text-xs uppercase tracking-[0.15em] text-[#5a3a1a]"
-                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
-                >
-                  {new Date(e.date).getFullYear()}
-                </span>
-                <span className="text-lg group-hover:underline decoration-[#5a3a1a]/60 underline-offset-4">
-                  {e.title}
-                </span>
-                <span
-                  className="text-xs text-[#1a1612]/50"
-                  style={{ fontFamily: "var(--font-inter), sans-serif" }}
-                >
-                  {e.readTime}
-                </span>
-              </div>
-            );
-            return (
-              <li key={e.slug} className="py-5">
-                {external ? (
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block"
-                  >
-                    {inner}
-                  </a>
-                ) : (
-                  <Link href={href} className="block">
-                    {inner}
-                  </Link>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-        <Link
-          href="/writing"
-          className="inline-block mt-10 text-[#5a3a1a] underline underline-offset-4"
-        >
-          {t.common.allEssays}
-        </Link>
-      </div>
-    </section>
+    <EditorialSection
+      id="writing"
+      title={t.home.writingTitle}
+      aside={
+        <div className="space-y-2" style={UI}>
+          <Link href="/writing" className="block text-sm text-[#5a3a1a] underline underline-offset-4 decoration-[#5a3a1a]/40 hover:decoration-[#5a3a1a]">
+            {t.common.allEssays.replace(/^→\s*/, "")} →
+          </Link>
+          {lang !== "en" && <p className="text-[13px] text-[#1a1612]/50">{t.common.writtenInEnglish}</p>}
+        </div>
+      }
+    >
+      <ul style={BODY}>
+        {essays.slice(0, 5).map((e) => {
+          const { href, external } = essayHref(e);
+          const inner = (
+            <span className="group grid grid-cols-[minmax(0,1fr)_auto] gap-6 items-baseline py-5">
+              <span className="text-xl md:text-[22px] leading-snug group-hover:underline decoration-[#5a3a1a]/50 underline-offset-4">
+                {e.title}
+              </span>
+              <span className="text-[13px] text-[#5a3a1a] whitespace-nowrap" style={UI}>
+                {fmt.format(new Date(e.date))}
+              </span>
+            </span>
+          );
+          return (
+            <li key={e.slug} className="border-t border-[#1a1612]/10">
+              {external ? (
+                <a href={href} target="_blank" rel="noopener noreferrer" className="block">
+                  {inner}
+                </a>
+              ) : (
+                <Link href={href} className="block">
+                  {inner}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </EditorialSection>
   );
 }
