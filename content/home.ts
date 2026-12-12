@@ -16,7 +16,7 @@ export const bio = {
   paragraphs: [
     {
       label: "Origin",
-      text: "I grew up in Benin, a country in West Africa. I ranked first in my national high school diploma (baccalauréat) with the 2nd highest score in the history of the exam in my country. This allowed me to attend Dartmouth College, where I majored in computer science, minored in Chinese, and graduated in 2026. I speak four languages—English, French, Chinese, and Adja. At Dartmouth, I was a King Scholar and a Stamps Scholar. I'm now in Beijing as a Schwarzman Scholar at Tsinghua University, and I'm a Rhodes Scholar-Elect for West Africa (2027), representing Benin. At Oxford, I hope to pursue a DPhil in computer science.",
+      text: "I grew up in Benin, a country in West Africa. I ranked first in my national high school diploma (baccalauréat) with the 2nd highest score in the history of the exam in my country. This allowed me to attend Dartmouth College, where I majored in computer science, minored in Chinese, and graduated in 2026. I speak four languages—English, French, Chinese, and Adja. At Dartmouth, I was a King Scholar and a Stamps Scholar. I'm now in Beijing as a Schwarzman Scholar at Tsinghua University, and I'm a Rhodes Scholar-Elect for West Africa (2027), one of the first two Rhodes Scholars ever from Benin. At Oxford, I hope to pursue a DPhil in computer science.",
     },
     {
       label: "Work",

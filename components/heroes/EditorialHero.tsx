@@ -57,26 +57,21 @@ export default function EditorialHero() {
     <section className="relative w-full bg-white text-[#1a1612] px-6 md:px-12 pt-16 md:pt-36 pb-14 md:pb-20">
       <div className="max-w-[1056px] mx-auto grid gap-12 lg:gap-16 lg:grid-cols-[minmax(0,1fr)_360px] items-end">
         <div className="min-w-0">
-          <motion.div
+          <motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
-            className="flex items-center gap-3 mb-6"
+            className="lg:hidden relative block w-14 h-14 mb-6 rounded-full overflow-hidden bg-[#f3eee7] ring-1 ring-[#1a1612]/10"
           >
-            <span className="lg:hidden relative w-12 h-12 rounded-full overflow-hidden bg-[#f3eee7] ring-1 ring-[#1a1612]/10 shrink-0">
-              <Image
-                src="/josue-headshot/VERT_IMG_5740.png"
-                alt=""
-                fill
-                sizes="48px"
-                className="object-cover object-[50%_35%] scale-[1.6] origin-[50%_45%]"
-                priority
-              />
-            </span>
-            <p className="text-sm text-[#5a3a1a]" style={UI}>
-              {t.hero.dateline}
-            </p>
-          </motion.div>
+            <Image
+              src="/josue-headshot/VERT_IMG_5740.png"
+              alt=""
+              fill
+              sizes="56px"
+              className="object-cover object-[50%_35%] scale-[1.6] origin-[50%_45%]"
+              priority
+            />
+          </motion.span>
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -95,20 +90,6 @@ export default function EditorialHero() {
           >
             {t.hero.tagline} {t.hero.intro}
           </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.9, ease: "easeOut" }}
-            className="mt-8 max-w-[640px] border-l-2 border-[#5a3a1a]/60 pl-5"
-          >
-            <p className="text-sm text-[#5a3a1a] mb-1" style={UI}>
-              {t.home.nowLabel}{lang === "zh" ? "，" : ", "}{t.home.nowDate}
-            </p>
-            <p className="text-base md:text-[17px] leading-[1.6] text-[#1a1612]/85" style={BODY}>
-              {t.home.now}
-            </p>
-          </motion.div>
 
           <BioInterests variant="editorial" embedded />
 
