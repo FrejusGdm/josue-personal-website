@@ -72,6 +72,24 @@ export const honors: HonorItem[] = [
     featured: true,
   },
   {
+    title: "Barrett All-Round Achievement Cup",
+    organization: "Dartmouth College",
+    logo: "dartmouth.png",
+    date: { en: "2026", fr: "2026", zh: "2026年" },
+    link: "https://students.dartmouth.edu/student-life/about/undergraduate-student-prizes/senior-or-other-graduating-undergraduate-prizes",
+    previewText: {
+      en: "Given each year to one graduating Dartmouth senior. First awarded in 1914.",
+      fr: "Décernée chaque année à un seul étudiant de dernière année à Dartmouth. Attribuée pour la première fois en 1914.",
+      zh: "达特茅斯每年只授予一名毕业生的奖项，首次颁发于 1914 年。",
+    },
+    description: {
+      en: "Awarded to one member of the Class of 2026 for character, leadership, scholarship and broad achievement, and influence among fellow students. Recipients' names are engraved on the cup in the Collis Center.",
+      fr: "Décernée à un seul membre de la promotion 2026 pour le caractère, le leadership, l'excellence académique, la diversité des réalisations et l'influence auprès des autres étudiants. Le nom des lauréats est gravé sur la coupe exposée au Collis Center.",
+      zh: "授予 2026 届中的一名毕业生，表彰其品格、领导力、学业与全面成就，以及在同学中的影响力。获奖者的名字刻在柯利斯中心（Collis Center）陈列的奖杯上。",
+    },
+    featured: true,
+  },
+  {
     title: "Stamps Scholarship",
     organization: "Stamps Foundation",
     logo: "stamps.png",

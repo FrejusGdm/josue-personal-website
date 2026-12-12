@@ -332,6 +332,7 @@ export function personJsonLd(): Record<string, unknown> {
     award: [
       "Rhodes Scholar-Elect, West Africa (Benin), 2027",
       "Schwarzman Scholar, Tsinghua University, 2026–27",
+      "Barrett All-Round Achievement Cup, Dartmouth College, 2026",
       "Stamps Scholar, Dartmouth College",
       "King Scholar, Dartmouth College",
     ],
