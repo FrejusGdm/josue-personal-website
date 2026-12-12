@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 export default async function Home() {
   const essays = await getAllEssays();
   return (
-    <main className="w-full pb-32">
+    <main className="w-full">
       <HomeModeSwitcher essays={essays} />
     </main>
   );

@@ -6,6 +6,7 @@ import EditorialBio from "./EditorialBio";
 import EditorialWork from "./EditorialWork";
 import EditorialHonors from "./EditorialHonors";
 import EditorialWriting from "./EditorialWriting";
+import EditorialContact from "./EditorialContact";
 import { useLanguage } from "@/components/language/LanguageProvider";
 
 interface Props { essays: EssayMeta[]; }
@@ -15,12 +16,13 @@ export default function EditorialHome({ essays }: Props) {
   return (
     <div className="bg-white text-[#1a1612]">
       <EditorialHero />
-      <EditorialBio />
       <EditorialWork />
+      <EditorialBio />
       <EditorialHonors />
       <EditorialWriting essays={essays} />
+      <EditorialContact />
       <footer
-        className="border-t border-[#1a1612]/15 px-6 md:px-12 py-12 text-sm text-[#1a1612]/55 text-center"
+        className="bg-[#1a1612] border-t border-[#f5efe6]/10 px-6 md:px-12 py-10 text-sm text-[#f5efe6]/45 text-center"
         style={{ fontFamily: "var(--font-source-serif), Georgia, serif" }}
       >
         {t.common.builtWithLove}

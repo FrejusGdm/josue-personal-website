@@ -20,14 +20,14 @@ export function HomeModeSwitcher({ essays }: Props) {
   const { mode } = useMode();
   if (mode === "editorial") return <EditorialReveal><EditorialHome essays={essays} /></EditorialReveal>;
   return (
-    <>
+    <div className="pb-32">
       <ModernHero />
       <DeepBio />
       <BioInterests variant="current" />
       <HonorsAndInvolvement />
       <FeaturedWork />
       <SelectedWritingClientList essays={essays} />
-    </>
+    </div>
   );
 }
 
