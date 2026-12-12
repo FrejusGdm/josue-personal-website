@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/language/LocaleLink";
 import SmartLink from "@/components/ui/SmartLink";
 import { useLanguage } from "@/components/language/LanguageProvider";
 import type { HonorItem, InvolvementItem } from "@/content/honors";

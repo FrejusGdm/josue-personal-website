@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
+import Link from "@/components/language/LocaleLink";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import {
@@ -39,11 +39,13 @@ export default function CurrentResearch() {
               {researchHeader.name}
             </h1>
             <div className="font-sans text-neutral-600 mb-4 text-sm leading-relaxed">
-              <strong>Computer Science.</strong> Dartmouth College
+              <strong>Computer Science, minor in Chinese.</strong> Dartmouth College ’26
               <br />
               King Scholar &amp; Stamps Scholar
               <br />
-              Incoming Schwarzman Scholar, Tsinghua University (2027)
+              Schwarzman Scholar, Tsinghua University (2026–27)
+              <br />
+              Rhodes Scholar-Elect, West Africa (Benin), 2027
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-sm font-medium">

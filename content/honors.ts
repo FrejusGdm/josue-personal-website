@@ -28,6 +28,50 @@ export interface InvolvementItem {
 
 export const honors: HonorItem[] = [
   {
+    title: "Rhodes Scholarship",
+    organization: "Rhodes Trust, University of Oxford",
+    logo: "rhodes.png",
+    date: {
+      en: "Class of 2027",
+      fr: "Promotion 2027",
+      zh: "2027 届",
+    },
+    link: "https://www.rhodeshouse.ox.ac.uk/scholar-network/rhodes-scholar-bios/rhodes-scholars-class-of-2027/josue-godeme/",
+    previewText: {
+      en: "The Rhodes Scholarship brings students from around the world to the University of Oxford for graduate study.",
+      fr: "La bourse Rhodes permet à des étudiants du monde entier de poursuivre des études supérieures à l'Université d'Oxford.",
+      zh: "罗德奖学金资助来自世界各地的学生在牛津大学攻读研究生。",
+    },
+    description: {
+      en: "Rhodes Scholar-Elect for West Africa, representing Benin. One of the first two Rhodes Scholars ever from Benin, and one of three scholars chosen from West Africa for 2027.",
+      fr: "Rhodes Scholar-Elect pour l'Afrique de l'Ouest, représentant le Bénin. L'un des deux premiers boursiers Rhodes de l'histoire du Bénin, et l'un des trois boursiers choisis en Afrique de l'Ouest pour 2027.",
+      zh: "西非区罗德学者当选人，代表贝宁。贝宁历史上最早的两位罗德学者之一，也是 2027 年西非区当选的三位学者之一。",
+    },
+    featured: true,
+  },
+  {
+    title: "Schwarzman Scholarship",
+    organization: "Schwarzman College, Tsinghua University",
+    logo: "schwarzman.png",
+    date: {
+      en: "2026 – 2027",
+      fr: "2026 – 2027",
+      zh: "2026 – 2027",
+    },
+    link: "https://www.schwarzmanscholars.org/scholars/?y=2026",
+    previewText: {
+      en: "A one-year, fully funded master's program in global affairs at Tsinghua University in Beijing.",
+      fr: "Un master en affaires internationales d'un an, entièrement financé, à l'Université Tsinghua de Pékin.",
+      zh: "在北京清华大学攻读为期一年、全额资助的全球事务硕士项目。",
+    },
+    description: {
+      en: "One of 150 scholars in the program's eleventh cohort, chosen from just over 5,800 candidates. Studying AI policy, educational innovation, and governance at Tsinghua University in Beijing.",
+      fr: "L'un des 150 boursiers de la onzième promotion, choisis parmi un peu plus de 5 800 candidats. J'étudie la politique de l'IA, l'innovation éducative et la gouvernance à l'Université Tsinghua de Pékin.",
+      zh: "项目第十一届 150 名学者之一，从 5,800 余名候选人中选出。在北京清华大学学习人工智能政策、教育创新与治理。",
+    },
+    featured: true,
+  },
+  {
     title: "Stamps Scholarship",
     organization: "Stamps Foundation",
     logo: "stamps.png",

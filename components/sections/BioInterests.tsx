@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/language/LocaleLink";
 import { motion } from "framer-motion";
 import { interests } from "@/content/interests";
 import { useLanguage } from "@/components/language/LanguageProvider";
@@ -11,7 +11,7 @@ interface BioInterestsProps {
 }
 
 export default function BioInterests({ variant = "current", embedded = false }: BioInterestsProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const isEditorial = variant === "editorial";
 
   const pillClass = isEditorial
@@ -19,7 +19,7 @@ export default function BioInterests({ variant = "current", embedded = false }: 
     : "text-xs font-mono px-3 py-1.5 rounded-full border border-neutral-200 bg-white text-neutral-600 hover:border-neutral-400 hover:text-neutral-900 transition-colors";
 
   const headingClass = isEditorial
-    ? "text-xs uppercase tracking-[0.2em] text-[#5a3a1a] shrink-0"
+    ? "text-sm text-[#1a1612]/55 shrink-0 mr-1"
     : "text-sm font-sans text-neutral-400 shrink-0";
 
   // Labels come from the active language; hrefs stay with the interest list.
@@ -59,6 +59,55 @@ export default function BioInterests({ variant = "current", embedded = false }: 
       </Link>
     );
   });
+
+  // Editorial: one plain sentence, "Interested in A, B and C.", with each
+  // interest an underlined link instead of a pill.
+  if (isEditorial) {
+    const labels = interests.items.map((item, i) => ({ item, label: t.interests.items[i] ?? item.label }));
+    const joiner = (i: number) => {
+      const last = i === labels.length - 2;
+      if (lang === "zh") return last ? " 和 " : "、";
+      if (lang === "fr") return last ? " et " : ", ";
+      return last ? " and " : ", ";
+    };
+    const linkClass =
+      "text-[#1a1612] underline decoration-[#5a3a1a]/35 underline-offset-[5px] hover:decoration-[#5a3a1a] transition-colors";
+    const sentence = (
+      <p
+        className="text-base md:text-[17px] text-[#1a1612]/65 leading-relaxed"
+        style={{ fontFamily: "var(--font-source-serif), Georgia, serif" }}
+      >
+        {t.interests.heading}
+        {lang === "zh" ? "：" : " "}
+        {labels.map(({ item, label }, i) => (
+          <span key={item.label}>
+            {item.external ? (
+              <a href={item.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                {label}
+              </a>
+            ) : (
+              <Link href={item.href} className={linkClass}>
+                {label}
+              </Link>
+            )}
+            {i < labels.length - 1 ? joiner(i) : lang === "zh" ? "。" : "."}
+          </span>
+        ))}
+      </p>
+    );
+    if (embedded) {
+      return (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35, duration: 0.8, ease: "easeOut" }}
+          className="mt-7"
+        >
+          {sentence}
+        </motion.div>
+      );
+    }
+  }
 
   const content = (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
