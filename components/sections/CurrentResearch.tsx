@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
+import Link from "@/components/language/LocaleLink";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import {

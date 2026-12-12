@@ -2,10 +2,10 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
+import Link from "@/components/language/LocaleLink";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { projects } from "@/app/projects/data";
+import { projects } from "@/content/projects";
 import { ProjectLink } from "@/components/projects/ProjectLink";
 import { useLanguage } from "@/components/language/LanguageProvider";
 

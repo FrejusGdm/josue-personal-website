@@ -1,18 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import EditorialWritingPage from "@/components/sections/editorial/EditorialWritingPage";
 import CurrentWriting from "@/components/sections/CurrentWriting";
 import { useMode } from "./useMode";
-import { EditorialLoader, useMinDisplayTime } from "./EditorialLoader";
+import { EditorialReveal } from "./EditorialLoader";
 import type { EssayMeta } from "@/lib/mdx";
-
-const EditorialWritingPage = dynamic(
-  () => import("@/components/sections/editorial/EditorialWritingPage"),
-  {
-    ssr: false,
-    loading: () => <EditorialLoader />,
-  }
-);
 
 interface Props {
   essays: EssayMeta[];
@@ -20,7 +12,6 @@ interface Props {
 
 export function WritingModeSwitcher({ essays }: Props) {
   const { mode } = useMode();
-  const ready = useMinDisplayTime(mode === "editorial");
-  if (mode === "editorial") return ready ? <EditorialWritingPage essays={essays} /> : <EditorialLoader />;
+  if (mode === "editorial") return <EditorialReveal><EditorialWritingPage essays={essays} /></EditorialReveal>;
   return <CurrentWriting essays={essays} />;
 }

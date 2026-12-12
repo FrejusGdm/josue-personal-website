@@ -43,9 +43,9 @@ export const honors: HonorItem[] = [
       zh: "罗德奖学金资助来自世界各地的学生在牛津大学攻读研究生。",
     },
     description: {
-      en: "Rhodes Scholar-Elect for West Africa, representing Benin. One of three scholars chosen from West Africa for 2027.",
-      fr: "Rhodes Scholar-Elect pour l'Afrique de l'Ouest, représentant le Bénin. L'un des trois boursiers choisis en Afrique de l'Ouest pour 2027.",
-      zh: "西非区罗德学者当选人，代表贝宁。2027 年西非区当选的三位学者之一。",
+      en: "Rhodes Scholar-Elect for West Africa, representing Benin. One of the first two Rhodes Scholars ever from Benin, and one of three scholars chosen from West Africa for 2027.",
+      fr: "Rhodes Scholar-Elect pour l'Afrique de l'Ouest, représentant le Bénin. L'un des deux premiers boursiers Rhodes de l'histoire du Bénin, et l'un des trois boursiers choisis en Afrique de l'Ouest pour 2027.",
+      zh: "西非区罗德学者当选人，代表贝宁。贝宁历史上最早的两位罗德学者之一，也是 2027 年西非区当选的三位学者之一。",
     },
     featured: true,
   },

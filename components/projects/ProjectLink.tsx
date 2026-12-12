@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/language/LocaleLink";
 import { forwardRef, type ComponentProps } from "react";
 
 interface ProjectLinkProps extends Omit<ComponentProps<"a">, "href"> {

@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useRef } from "react";
-import { GALLERY_ITEMS, GalleryItem } from "@/app/gallery/data";
+import { GALLERY_ITEMS, GalleryItem } from "@/content/gallery";
 import { X } from "lucide-react";
 
 export default function FilmStripLoop() {

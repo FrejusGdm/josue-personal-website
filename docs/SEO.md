@@ -14,6 +14,51 @@ page needs a `.md` twin.
 `lib/agent.ts` builds the agent-readable content from the same modules that
 render the HTML, so the markdown copies can never drift out of date.
 
+## Languages
+
+The site has three languages. Each one has its own URLs, and the server
+renders each page in its language, so search engines and link previews read
+French and Chinese text directly.
+
+| Language | Home | Other pages |
+|----------|------|-------------|
+| English  | `/`  | `/research` |
+| French   | `/fr` | `/fr/research` |
+| Chinese  | `/zh` | `/zh/research` |
+
+Every page lives under `app/[lang]/` and is built once per language. The
+proxy (`proxy.ts`) maps public URLs onto that folder:
+
+```mermaid
+flowchart TD
+  req["Request"] --> file{"Path has a file extension?<br/>(llms.txt, sitemap.xml, .md, .pdf)"}
+  file -- yes --> serve["Served as is"]
+  file -- no --> q{"?lang= in the URL?"}
+  q -- yes --> r1["307 to the localized URL,<br/>remember the language in a cookie"]
+  q -- no --> en{"Starts with /en?"}
+  en -- yes --> r2["307 to the bare URL"]
+  en -- no --> pre{"Starts with /fr or /zh?"}
+  pre -- yes --> page["Render that language,<br/>remember it in a cookie"]
+  pre -- no --> c{"Cookie says fr or zh?"}
+  c -- yes --> r3["307 to /fr/... or /zh/..."]
+  c -- no --> rw["Rewrite to /en/... (English)"]
+```
+
+Search engines send no cookies, so they always get English at bare URLs and
+find the other two languages through the `hreflang` links.
+
+- `lib/i18n/locale.ts` holds the language list, the URL helpers, and
+  `TRANSLATED_PATHS`, the pages whose body text is translated. Only those
+  pages get `hreflang` links and appear three times in the sitemap. The
+  other pages (project write-ups, essays) exist under `/fr` and `/zh` so the
+  navigation stays in the reader's language, but their canonical URL is the
+  English one.
+- `components/language/LocaleLink.tsx` replaces `next/link` everywhere: an
+  internal link on a French page points at the French URL.
+- The language switcher sets the cookie and moves to the same page in the
+  new language without reloading.
+- Old shareable links such as `/?lang=zh` redirect to `/zh`.
+
 ## Search Console (Google)
 
 1. Add a URL-prefix property for `https://josuegodeme.com` — the bare
@@ -59,8 +104,16 @@ serve it at `https://josuegodeme.com/{key}.txt`, and POST the URL list to
 Replace nothing: these already use the real domain.
 
 ```bash
-# AI crawlers see content, not an empty shell
-curl -sA 'GPTBot' https://josuegodeme.com/ | grep -c 'Josué Godeme'
+# AI crawlers see content, not an empty shell (the bio is in the HTML)
+curl -sA 'GPTBot' https://josuegodeme.com/ | grep -c 'grew up in'
+curl -s https://josuegodeme.com/fr | grep -c 'ai grandi au'
+curl -s https://josuegodeme.com/zh | grep -c '达特茅斯毕业生'
+
+# hreflang links on the home page
+curl -s https://josuegodeme.com/ | grep -o 'hrefLang="[^"]*"'
+
+# Old ?lang= links redirect to the language URL
+curl -so /dev/null -w '%{http_code} %{redirect_url}\n' 'https://josuegodeme.com/?lang=fr'
 
 # Sitemap: 200 and application/xml (no trailing slash)
 curl -sI https://josuegodeme.com/sitemap.xml | grep -i content-type
@@ -85,3 +138,5 @@ curl -so /dev/null -w '%{http_code}\n' https://josuegodeme.com/this-does-not-exi
 - [ ] `/llms.txt`, `/llms-full.txt`, and one `.md` twin per page resolve
 - [ ] Share image renders at `/opengraph-image`
 - [ ] Unknown URL returns the 404 page with a 404 status
+- [ ] `/`, `/fr` and `/zh` each hold their own bio text in the HTML
+- [ ] Home pages carry `hreflang` links for en, fr, zh-Hans and x-default

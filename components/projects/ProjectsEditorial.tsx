@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
-import { projects } from "@/app/projects/data";
+import Link from "@/components/language/LocaleLink";
+import { projects } from "@/content/projects";
 import { ProjectLink } from "@/components/projects/ProjectLink";
 import { useLanguage } from "@/components/language/LanguageProvider";
 

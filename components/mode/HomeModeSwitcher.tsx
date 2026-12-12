@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import EditorialHome from "@/components/sections/editorial/EditorialHome";
 import ModernHero from "@/components/heroes/ModernHero";
 import DeepBio from "@/components/sections/DeepBio";
 import BioInterests from "@/components/sections/BioInterests";
@@ -9,13 +9,8 @@ import FeaturedWork from "@/components/sections/FeaturedWork";
 import { useMode } from "./useMode";
 import type { EssayMeta } from "@/lib/mdx";
 import { essayHref } from "@/lib/essay-link";
-import Link from "next/link";
-import { EditorialLoader, useMinDisplayTime } from "./EditorialLoader";
-
-const EditorialHome = dynamic(
-  () => import("@/components/sections/editorial/EditorialHome"),
-  { ssr: false, loading: () => <EditorialLoader /> }
-);
+import Link from "@/components/language/LocaleLink";
+import { EditorialReveal } from "./EditorialLoader";
 
 interface Props {
   essays: EssayMeta[];
@@ -23,17 +18,16 @@ interface Props {
 
 export function HomeModeSwitcher({ essays }: Props) {
   const { mode } = useMode();
-  const ready = useMinDisplayTime(mode === "editorial");
-  if (mode === "editorial") return ready ? <EditorialHome essays={essays} /> : <EditorialLoader />;
+  if (mode === "editorial") return <EditorialReveal><EditorialHome essays={essays} /></EditorialReveal>;
   return (
-    <>
+    <div className="pb-32">
       <ModernHero />
       <DeepBio />
       <BioInterests variant="current" />
       <HonorsAndInvolvement />
       <FeaturedWork />
       <SelectedWritingClientList essays={essays} />
-    </>
+    </div>
   );
 }
 
